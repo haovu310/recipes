@@ -333,7 +333,7 @@
           </button>
           <button type="button" data-step="2" class="step-card">
             <div class="step-card-title">2. Xay &amp; đun sôi sốt</div>
-            <p class="step-card-desc">Phi hành tím, tỏi với dầu ô liu. Xay cà chua + gia vị + nước dừa, đun sôi rồi trút ra tô.</p>
+            <p class="step-card-desc">Phi hành tím, tỏi với dầu ô liu, xào thơm cà chua cô đặc. Xay cà chua tươi + gia vị + nước dừa, đun sôi rồi trút ra tô.</p>
           </button>
           <button type="button" data-step="3" class="step-card">
             <div class="step-card-title">3. Lót hành &amp; xếp cá</div>
@@ -423,7 +423,7 @@
 
     const CAPTIONS = {
       1: "Ngâm muối loãng (+ sả/lá nguyệt quế), bỏ nước ngâm",
-      2: "Phi hành tỏi, đun sôi sốt cà xay rồi trút ra tô",
+      2: "Phi hành tỏi, xào cà chua cô đặc, đun sôi sốt cà xay rồi trút ra tô",
       3: "Lót hành tây chống cháy + xếp cá + chan sốt",
       4: "Khoá van {T} phút → Xả áp nhanh (Quick Release)"
     };
@@ -576,7 +576,7 @@
         const spans = li.querySelectorAll("span");
         return `- ${spans[1].textContent}: ${spans[2].textContent}`;
       }).join("\n");
-      const text = `${f.name.toUpperCase()} (${portions} phần)\n\nNguyên liệu:\n${lines}\n\nCách làm:\n1. Sơ chế cá sạch, ngâm nước muối loãng (thêm sả/lá nguyệt quế nếu có), rửa lại, để ráo.\n2. Phi thơm hành tím, tỏi với dầu ô liu trong nồi. Xay nhuyễn cà chua tươi cùng toàn bộ gia vị & nước dừa, đổ vào đun sôi (làm nóng nồi trước) rồi trút sốt ra tô.\n3. Cắt khoanh hành tây, lót một lớp dưới đáy nồi chống cháy, xếp từng lớp cá lên trên (rải phần hành tây còn lại nếu có), rồi chan đều sốt nóng vào.\n4. Khoá van, hầm High Pressure ${f.timeMin} phút. Hết giờ xả áp nhanh (Quick Release), rắc hành lá & tiêu đen.`;
+      const text = `${f.name.toUpperCase()} (${portions} phần)\n\nNguyên liệu:\n${lines}\n\nCách làm:\n1. Sơ chế cá sạch, ngâm nước muối loãng (thêm sả/lá nguyệt quế nếu có), rửa lại, để ráo.\n2. Phi thơm hành tím, tỏi với dầu ô liu trong nồi, cho cà chua cô đặc vào xào thơm. Xay nhuyễn cà chua tươi cùng các gia vị còn lại & nước dừa, đổ vào đun sôi (làm nóng nồi trước) rồi trút sốt ra tô.\n3. Cắt khoanh hành tây, lót một lớp dưới đáy nồi chống cháy, xếp từng lớp cá lên trên (rải phần hành tây còn lại nếu có), rồi chan đều sốt nóng vào.\n4. Khoá van, hầm High Pressure ${f.timeMin} phút. Hết giờ xả áp nhanh (Quick Release), rắc hành lá & tiêu đen.`;
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyBtn");
         btn.textContent = "Đã sao chép!";
