@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cá trích & Cá nục rục xương — H1T MICRO</title>
+  <style>
+    :root {
+      --h1t-bg: #F2F2F7;
+      --h1t-card: #FFFFFF;
+      --h1t-ink: #111317;
+      --h1t-ink-2: #6E6E73;
+      --h1t-hair: rgba(60, 60, 67, 0.12);
+      --h1t-cobalt: #2457F5;
+      --h1t-cobalt-tint: rgba(36, 87, 245, 0.10);
+      --h1t-seg-bg: rgba(120, 120, 128, 0.14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --h1t-bg: #000000;
+        --h1t-card: #1C1C1E;
+        --h1t-ink: #F5F5F7;
+        --h1t-ink-2: #98989D;
+        --h1t-hair: rgba(255, 255, 255, 0.14);
+        --h1t-cobalt: #4B7BFF;
+        --h1t-cobalt-tint: rgba(75, 123, 255, 0.18);
+        --h1t-seg-bg: rgba(120, 120, 128, 0.24);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: var(--h1t-bg);
+      color: var(--h1t-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Manrope", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    button {
+      font-family: inherit;
+      border: 0;
+      background: none;
+      color: inherit;
+      padding: 0;
+      cursor: pointer;
+    }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .container { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 0 4px; }
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--h1t-ink-2); }
+    h1 { margin: 4px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: var(--h1t-ink-2); }
+    .btn-primary {
+      padding: 9px 16px;
+      border-radius: 9999px;
+      background: var(--h1t-cobalt);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+    .btn-primary:active { transform: scale(0.96); }
+    .card-hig { background: var(--h1t-card); border-radius: 18px; overflow: hidden; }
+    .pad-16 { padding: 16px; }
+    .hair-b { border-bottom: 1px solid var(--h1t-hair); }
+    .hair-t { border-top: 1px solid var(--h1t-hair); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .seg-wrap { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--h1t-seg-bg); }
+    .fish-seg {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .label-sm { font-size: 12px; font-weight: 600; color: var(--h1t-ink-2); margin-bottom: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--h1t-cobalt); cursor: pointer; margin: 2px 0; }
+    .toggles-row { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 12px; margin-top: 14px; font-size: 12px; }
+    .toggle-lbl { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .ios-switch {
+      position: relative;
+      width: 40px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(120, 120, 128, 0.30);
+      transition: background-color 200ms ease;
+      flex-shrink: 0;
+    }
+    .ios-switch[aria-checked="true"] { background: var(--h1t-cobalt); }
+    .ios-switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-switch[aria-checked="true"] .ios-switch-knob { transform: translateX(16px); }
+
+    /* Process Section */
+    .process-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; margin-top: 14px; }
+    @media (min-width: 768px) { .process-grid { grid-template-columns: 5fr 7fr; } }
+    .pot-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--h1t-bg);
+    }
+    .pot-svg { width: 100%; max-width: 300px; height: auto; display: block; }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 540px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
+    .step-card {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--h1t-hair);
+      font-size: 12px;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+    .step-card-title { font-weight: 700; margin-bottom: 4px; }
+    .step-card-desc { margin: 0; color: var(--h1t-ink-2); line-height: 1.45; }
+    .badge-cobalt {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--h1t-cobalt-tint);
+      color: var(--h1t-cobalt);
+    }
+    .link-btn { font-size: 12px; font-weight: 600; color: var(--h1t-cobalt); }
+
+    /* Bottom 2-column */
+    .bottom-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 768px) { .bottom-grid { grid-template-columns: 1fr 1fr; } }
+    .ing-row {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ing-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .chk-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .done-txt { text-decoration: line-through; opacity: 0.55; }
+
+    /* Ink Hero */
+    .ink-hero {
+      background: #111317;
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .ink-muted { color: rgba(255, 255, 255, 0.60); font-size: 12px; }
+    .ink-kcal { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .ink-macros {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+    }
+    .ink-macro-val { font-weight: 700; font-size: 14px; margin-top: 2px; }
+    .micro-row { padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+
+    /* SVG animated layers */
+    .pot-layer { transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease; }
+    .layer-hidden { opacity: 0; transform: translateY(-14px); }
+    .layer-visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <div>
+        <div class="eyebrow">Fortify Kitchen · Công thức chuẩn hoá</div>
+        <h1 id="title">Cá trích rục xương</h1>
+        <p id="subtitle" class="subtitle">Bỏ đầu, moi ruột, cắt vây &amp; đuôi · Ăn nguyên xương · Áp suất cao 60 phút</p>
+      </div>
+      <button id="copyBtn" type="button" class="btn-primary">Sao chép công thức</button>
+    </header>
+
+    <div class="card-hig pad-16">
+      <div class="grid-2">
+        <div>
+          <div class="label-sm">Loại cá</div>
+          <div class="seg-wrap">
+            <button type="button" data-fish="trich" class="fish-seg">Cá trích · 60 phút</button>
+            <button type="button" data-fish="nuc" class="fish-seg">Cá nục · 35 phút</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-between" style="margin-bottom: 6px;">
+            <span class="label-sm" style="margin:0;">Số phần ăn (150 g cá / phần)</span>
+            <span id="portionReadout" class="mono" style="font-size:12px; font-weight:700; color:var(--h1t-cobalt);">7 phần · 1,050 g cá</span>
+          </div>
+          <input id="fishSlider" type="range" min="300" max="3000" step="150" value="1050" />
+          <div class="row-between" style="font-size:11px; color:var(--h1t-ink-2); margin-top:2px;">
+            <span>2 phần (300 g)</span>
+            <span>10 phần (1.5 kg)</span>
+            <span>20 phần (3 kg)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toggles-row hair-t">
+        <label class="toggle-lbl">
+          <button id="swAllulose" type="button" role="switch" aria-checked="true" class="ios-switch"><span class="ios-switch-knob"></span></button>
+          <span>Allulose 0 kcal (22 g/kg)</span>
+        </label>
+        <label class="toggle-lbl">
+          <button id="swMsg" type="button" role="switch" aria-checked="true" class="ios-switch"><span class="ios-switch-knob"></span></button>
+          <span>Bột ngọt / MSG (4 g/kg)</span>
+        </label>
+        <label class="toggle-lbl">
+          <button id="swGinger" type="button" role="switch" aria-checked="false" class="ios-switch"><span class="ios-switch-knob"></span></button>
+          <span>Gừng tươi (20 g/kg)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card-hig pad-16">
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h2 style="margin:0; font-size:14px; font-weight:700;">Quy trình nấu nồi áp suất</h2>
+          <span id="timerBadge" class="badge-cobalt mono">60 phút · Quick Release</span>
+        </div>
+        <button id="playStepsBtn" type="button" class="link-btn">Chạy mô phỏng</button>
+      </div>
+
+      <div class="process-grid">
+        <div class="pot-box">
+          <svg viewBox="0 0 320 205" class="pot-svg" role="img" aria-label="Minh hoạ nồi áp suất">
+            <rect x="34" y="96" width="22" height="12" rx="6" fill="#3A3A3C" />
+            <rect x="264" y="96" width="22" height="12" rx="6" fill="#3A3A3C" />
+            <rect x="52" y="72" width="216" height="114" rx="18" fill="#1C1C1E" />
+            <rect x="64" y="82" width="192" height="94" rx="12" fill="#FFFFFF" />
+
+            <g id="svgStep1" class="pot-layer layer-hidden">
+              <rect x="64" y="108" width="192" height="68" rx="10" fill="#DCEAFF" />
+              <g transform="translate(80, 120)">
+                <path d="M0,12 Q24,0 52,12 Q24,24 0,12 Z" fill="#4E739E" />
+                <polygon points="50,12 62,4 62,20" fill="#4E739E" />
+                <circle cx="12" cy="10" r="2" fill="#FFFFFF" />
+              </g>
+              <g transform="translate(162, 136)">
+                <path d="M0,12 Q24,0 52,12 Q24,24 0,12 Z" fill="#3D5F87" />
+                <polygon points="50,12 62,4 62,20" fill="#3D5F87" />
+                <circle cx="12" cy="10" r="2" fill="#FFFFFF" />
+              </g>
+            </g>
+
+            <g id="svgStep2" class="pot-layer layer-hidden">
+              <rect x="64" y="122" width="192" height="54" rx="10" fill="#E34F3B" />
+              <circle cx="105" cy="144" r="5" fill="#FF9A8B" />
+              <circle cx="155" cy="136" r="4" fill="#FF9A8B" />
+              <circle cx="205" cy="146" r="5.5" fill="#FF9A8B" />
+              <circle cx="132" cy="158" r="3.5" fill="#FF9A8B" />
+            </g>
+
+            <g id="svgOnionBottom" class="pot-layer layer-hidden">
+              <ellipse cx="94" cy="166" rx="22" ry="6" fill="#F4DCF2" stroke="#C07EC4" stroke-width="2" />
+              <ellipse cx="138" cy="166" rx="22" ry="6" fill="#F4DCF2" stroke="#C07EC4" stroke-width="2" />
+              <ellipse cx="182" cy="166" rx="22" ry="6" fill="#F4DCF2" stroke="#C07EC4" stroke-width="2" />
+              <ellipse cx="226" cy="166" rx="22" ry="6" fill="#F4DCF2" stroke="#C07EC4" stroke-width="2" />
+            </g>
+
+            <g id="svgFishLayers" class="pot-layer layer-hidden">
+              <g transform="translate(78, 136)">
+                <path d="M0,10 Q28,0 60,10 Q28,20 0,10 Z" fill="#5D7FA8" />
+                <polygon points="58,10 70,3 70,17" fill="#5D7FA8" />
+              </g>
+              <g transform="translate(160, 136)">
+                <path d="M0,10 Q28,0 60,10 Q28,20 0,10 Z" fill="#4A6B94" />
+                <polygon points="58,10 70,3 70,17" fill="#4A6B94" />
+              </g>
+              <g transform="translate(96, 114)">
+                <path d="M0,10 Q28,0 60,10 Q28,20 0,10 Z" fill="#6F8FB5" />
+                <polygon points="58,10 70,3 70,17" fill="#6F8FB5" />
+              </g>
+              <ellipse cx="204" cy="122" rx="18" ry="5" fill="#F4DCF2" stroke="#C07EC4" stroke-width="1.8" />
+            </g>
+
+            <g id="svgSaucePour" class="pot-layer layer-hidden">
+              <rect x="64" y="106" width="192" height="70" rx="10" fill="#E34F3B" fill-opacity="0.34" />
+            </g>
+
+            <g id="svgLid" class="pot-layer layer-hidden">
+              <path d="M48,72 C48,48 272,48 272,72 Z" fill="#2C2C2E" />
+              <rect x="148" y="38" width="24" height="12" rx="4" fill="#2457F5" />
+              <g id="svgSteam">
+                <circle cx="160" cy="24" r="6" fill="#9EC3FF" />
+                <circle cx="173" cy="15" r="4.5" fill="#9EC3FF" fill-opacity="0.75" />
+                <circle cx="147" cy="16" r="4" fill="#9EC3FF" fill-opacity="0.65" />
+              </g>
+            </g>
+
+            <text id="svgCaption" x="160" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#6E6E73">Lót hành tây chống cháy + xếp cá + chan sốt</text>
+          </svg>
+        </div>
+
+        <div class="steps-grid">
+          <button type="button" data-step="1" class="step-card">
+            <div class="step-card-title">1. Sơ chế &amp; ngâm muối</div>
+            <p class="step-card-desc">Bỏ đầu, ruột, vây &amp; đuôi. Ngâm nước muối loãng (+ sả/lá nguyệt quế), rửa sạch, để ráo.</p>
+          </button>
+          <button type="button" data-step="2" class="step-card">
+            <div class="step-card-title">2. Xay &amp; đun sôi sốt</div>
+            <p class="step-card-desc">Phi hành tím, tỏi với dầu ô liu. Xay cà chua + gia vị + nước dừa, đun sôi rồi trút ra tô.</p>
+          </button>
+          <button type="button" data-step="3" class="step-card">
+            <div class="step-card-title">3. Lót hành &amp; xếp cá</div>
+            <p class="step-card-desc">Cắt khoanh hành tây lót đáy nồi chống cháy, xếp lớp cá (+ hành còn lại), chan sốt nóng.</p>
+          </button>
+          <button type="button" data-step="4" class="step-card">
+            <div id="step4Title" class="step-card-title">4. Áp suất 60 phút</div>
+            <p id="step4Desc" class="step-card-desc">High Pressure 60 phút, xả áp nhanh (Quick Release), rắc hành lá &amp; tiêu đen.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="card-hig">
+        <div class="row-between hair-b" style="padding: 12px 16px;">
+          <h2 style="margin:0; font-size:14px; font-weight:700;">Nguyên liệu (cân sống)</h2>
+          <span id="batchReadout" class="mono" style="font-size:12px; color:var(--h1t-ink-2);">Tổng mẻ: 2,126 g</span>
+        </div>
+        <ul id="ingList"></ul>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="ink-hero">
+          <div class="row-between" style="align-items:flex-start;">
+            <div>
+              <div class="ink-muted">1 phần · từ 150 g cá sống</div>
+              <div style="display:flex; align-items:baseline; gap:6px; margin-top:4px;">
+                <span id="heroKcal" class="ink-kcal mono">233</span>
+                <span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.72);">kcal</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ink-muted">100 g món</div>
+              <div id="hero100" class="mono" style="font-size:14px; font-weight:600; margin-top:4px;">76.7 kcal</div>
+            </div>
+          </div>
+          <div class="ink-macros">
+            <div><span class="ink-muted">Đạm</span><div id="heroP" class="ink-macro-val mono">31.3 g</div></div>
+            <div><span class="ink-muted">Béo</span><div id="heroF" class="ink-macro-val mono">7.9 g</div></div>
+            <div><span class="ink-muted">Tinh bột</span><div id="heroC" class="ink-macro-val mono">14.0 g</div></div>
+          </div>
+        </div>
+
+        <div class="card-hig">
+          <div class="hair-b" style="padding:12px 16px; font-size:14px; font-weight:700;">Vi chất nổi bật (trên 1 phần)</div>
+          <div id="microList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const FISH_DATA = {
+      trich: {
+        name: "Cá trích rục xương",
+        subtitle: "Bỏ đầu, moi ruột, cắt vây & đuôi · Ăn nguyên xương · Áp suất cao 60 phút",
+        fishLabel: "Cá trích tươi (làm sạch, nguyên xương)",
+        timeMin: 60,
+        per100: { kcal: 76.7, p: 10.3, f: 2.6, c: 4.6, ca: 161, ph: 184, na: 232, k: 264, fe: 0.918, d: 3.67, b12: 5.86 }
+      },
+      nuc: {
+        name: "Cá nục sốt cà rục xương",
+        subtitle: "Cá nục điếu làm sạch · Ăn nguyên xương · Áp suất cao 35 phút",
+        fishLabel: "Cá nục điếu tươi (làm sạch, nguyên xương)",
+        timeMin: 35,
+        per100: { kcal: 74.3, p: 10.7, f: 2.1, c: 4.6, ca: 186, ph: 191, na: 244, k: 287, fe: 0.819, d: 4.84, b12: 3.94 }
+      }
+    };
+
+    const BASE_ING = [
+      { label: "Cà chua tươi (xay sốt)", g: 500 },
+      { label: "Hành tây (cắt khoanh lót đáy nồi)", g: 150 },
+      { label: "Nước dừa tươi", g: 152.2 },
+      { label: "Cà chua cô đặc (tomato paste)", g: 30 },
+      { label: "Tương cà (ketchup)", g: 30 },
+      { label: "Hành tím (phi thơm)", g: 30 },
+      { label: "Nước mắm", g: 24 },
+      { label: "Dầu ô liu", g: 20 },
+      { label: "Hành lá", g: 20 },
+      { label: "Tỏi (phi thơm)", g: 18 },
+      { label: "Giấm gạo", g: 15 },
+      { label: "Hạt nêm", g: 7.5 },
+      { label: "Tiêu đen xay", g: 2.3 }
+    ];
+
+    const CAPTIONS = {
+      1: "Ngâm muối loãng (+ sả/lá nguyệt quế), bỏ nước ngâm",
+      2: "Phi hành tỏi, đun sôi sốt cà xay rồi trút ra tô",
+      3: "Lót hành tây chống cháy + xếp cá + chan sốt",
+      4: "Khoá van {T} phút → Xả áp nhanh (Quick Release)"
+    };
+
+    let state = { fish: "trich", step: 3, fishG: 1050, allulose: true, msg: true, ginger: false, checked: {}, autoTimer: null };
+    const fmt = (n, d = 1) => Number(n.toFixed(d)).toLocaleString("en-US");
+
+    function setLayer(id, visible) {
+      const el = document.getElementById(id);
+      el.classList.toggle("layer-visible", visible);
+      el.classList.toggle("layer-hidden", !visible);
+    }
+
+    function renderIllustration() {
+      const f = FISH_DATA[state.fish];
+      document.querySelectorAll(".step-card").forEach(btn => {
+        const active = Number(btn.dataset.step) === state.step;
+        btn.style.background = active ? "var(--h1t-cobalt-tint)" : "transparent";
+        btn.style.borderColor = active ? "var(--h1t-cobalt)" : "var(--h1t-hair)";
+      });
+      setLayer("svgStep1", state.step === 1);
+      setLayer("svgStep2", state.step === 2);
+      setLayer("svgOnionBottom", state.step >= 3);
+      setLayer("svgFishLayers", state.step >= 3);
+      setLayer("svgSaucePour", state.step >= 3);
+      setLayer("svgLid", state.step === 4);
+      document.getElementById("svgCaption").textContent = CAPTIONS[state.step].replace("{T}", f.timeMin);
+    }
+
+    function render() {
+      const f = FISH_DATA[state.fish];
+      const scale = state.fishG / 1000;
+      const portions = state.fishG / 150;
+
+      document.getElementById("title").textContent = f.name;
+      document.getElementById("subtitle").textContent = f.subtitle;
+      document.getElementById("timerBadge").textContent = `${f.timeMin} phút · Quick Release`;
+      document.getElementById("step4Title").textContent = `4. Áp suất ${f.timeMin} phút`;
+      document.getElementById("step4Desc").textContent = `High Pressure ${f.timeMin} phút, xả áp nhanh (Quick Release), rắc hành lá & tiêu đen.`;
+      document.getElementById("portionReadout").textContent = `${fmt(portions, portions % 1 ? 1 : 0)} phần · ${fmt(state.fishG, 0)} g cá`;
+
+      document.querySelectorAll(".fish-seg").forEach(btn => {
+        const active = btn.dataset.fish === state.fish;
+        btn.style.background = active ? "var(--h1t-card)" : "transparent";
+        btn.style.boxShadow = active ? "0 1px 3px rgba(0,0,0,0.10)" : "none";
+        btn.style.color = active ? "var(--h1t-ink)" : "var(--h1t-ink-2)";
+      });
+
+      const items = [{ label: f.fishLabel, g: state.fishG }];
+      BASE_ING.forEach(x => items.push({ label: x.label, g: x.g * scale }));
+      items.push({ label: state.allulose ? "Đường ăn kiêng Allulose" : "Đường", g: (state.allulose ? 22 : 15) * scale });
+      if (state.msg) items.push({ label: "Bột ngọt (MSG, tuỳ chọn)", g: 4 * scale });
+      if (state.ginger) items.push({ label: "Gừng tươi (cắt lát, tuỳ chọn)", g: 20 * scale });
+
+      const batchG = items.reduce((s, x) => s + x.g, 0);
+      const portionG = batchG / portions;
+      document.getElementById("batchReadout").textContent = `Tổng mẻ: ${fmt(batchG, 0)} g`;
+
+      const pMul = portionG / 100;
+      const n = f.per100;
+      document.getElementById("heroKcal").textContent = fmt(n.kcal * pMul, 0);
+      document.getElementById("hero100").textContent = `${fmt(n.kcal)} kcal`;
+      document.getElementById("heroP").textContent = `${fmt(n.p * pMul)} g`;
+      document.getElementById("heroF").textContent = `${fmt(n.f * pMul)} g`;
+      document.getElementById("heroC").textContent = `${fmt(n.c * pMul)} g`;
+
+      const ul = document.getElementById("ingList");
+      ul.innerHTML = items.map((x, idx) => {
+        const done = !!state.checked[x.label];
+        return `
+          <li data-label="${x.label}" class="ing-row ${idx < items.length - 1 ? "hair-b" : ""}" style="${done ? "background: var(--h1t-cobalt-tint);" : ""}">
+            <div class="ing-left">
+              <span class="chk-circle" style="border: 1.5px solid ${done ? "var(--h1t-cobalt)" : "var(--h1t-hair)"}; background: ${done ? "var(--h1t-cobalt)" : "transparent"}; color: #FFFFFF;">${done ? "✓" : ""}</span>
+              <span class="${done ? "done-txt" : ""}">${x.label}</span>
+            </div>
+            <span class="mono" style="font-weight:600; flex-shrink:0;">${fmt(x.g, x.g < 10 ? 1 : 0)} g</span>
+          </li>
+        `;
+      }).join("");
+
+      ul.querySelectorAll(".ing-row").forEach(row => {
+        row.addEventListener("click", () => {
+          state.checked[row.dataset.label] = !state.checked[row.dataset.label];
+          render();
+        });
+      });
+
+      const micros = [
+        ["Canxi (Ca)", `${fmt(n.ca * pMul, 0)} mg`],
+        ["Phốt pho (P)", `${fmt(n.ph * pMul, 0)} mg`],
+        ["Kali (K)", `${fmt(n.k * pMul, 0)} mg`],
+        ["Natri (Na)", `${fmt(n.na * pMul, 0)} mg`],
+        ["Sắt (Fe)", `${fmt(n.fe * pMul, 2)} mg`],
+        ["Vitamin D", `${fmt(n.d * pMul, 1)} µg`],
+        ["Vitamin B12", `${fmt(n.b12 * pMul, 1)} µg`]
+      ];
+      document.getElementById("microList").innerHTML = micros.map(([k, v], i) => `
+        <div class="micro-row ${i < micros.length - 1 ? "hair-b" : ""}">
+          <span style="color: var(--h1t-ink-2);">${k}</span>
+          <span class="mono" style="font-weight:600;">${v}</span>
+        </div>
+      `).join("");
+
+      renderIllustration();
+    }
+
+    document.querySelectorAll(".fish-seg").forEach(btn => {
+      btn.addEventListener("click", () => { state.fish = btn.dataset.fish; render(); });
+    });
+    document.querySelectorAll(".step-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        clearInterval(state.autoTimer);
+        state.autoTimer = null;
+        document.getElementById("playStepsBtn").textContent = "Chạy mô phỏng";
+        state.step = Number(btn.dataset.step);
+        renderIllustration();
+      });
+    });
+    document.getElementById("playStepsBtn").addEventListener("click", () => {
+      const btn = document.getElementById("playStepsBtn");
+      if (state.autoTimer) {
+        clearInterval(state.autoTimer);
+        state.autoTimer = null;
+        btn.textContent = "Chạy mô phỏng";
+        return;
+      }
+      state.step = 1;
+      renderIllustration();
+      btn.textContent = "Dừng";
+      state.autoTimer = setInterval(() => {
+        state.step = state.step >= 4 ? 1 : state.step + 1;
+        renderIllustration();
+      }, 2000);
+    });
+
+    document.getElementById("fishSlider").addEventListener("input", e => { state.fishG = Number(e.target.value); render(); });
+    [["swAllulose", "allulose"], ["swMsg", "msg"], ["swGinger", "ginger"]].forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      el.addEventListener("click", () => {
+        state[key] = !state[key];
+        el.setAttribute("aria-checked", String(state[key]));
+        render();
+      });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const f = FISH_DATA[state.fish];
+      const portions = fmt(state.fishG / 150, (state.fishG / 150) % 1 ? 1 : 0);
+      const lines = Array.from(document.querySelectorAll("#ingList li")).map(li => {
+        const spans = li.querySelectorAll("span");
+        return `- ${spans[1].textContent}: ${spans[2].textContent}`;
+      }).join("\n");
+      const text = `${f.name.toUpperCase()} (${portions} phần)\n\nNguyên liệu:\n${lines}\n\nCách làm:\n1. Sơ chế cá sạch, ngâm nước muối loãng (thêm sả/lá nguyệt quế nếu có), rửa lại, để ráo.\n2. Phi thơm hành tím, tỏi với dầu ô liu trong nồi. Xay nhuyễn cà chua tươi cùng toàn bộ gia vị & nước dừa, đổ vào đun sôi (làm nóng nồi trước) rồi trút sốt ra tô.\n3. Cắt khoanh hành tây, lót một lớp dưới đáy nồi chống cháy, xếp từng lớp cá lên trên (rải phần hành tây còn lại nếu có), rồi chan đều sốt nóng vào.\n4. Khoá van, hầm High Pressure ${f.timeMin} phút. Hết giờ xả áp nhanh (Quick Release), rắc hành lá & tiêu đen.`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Đã sao chép!";
+        setTimeout(() => { btn.textContent = "Sao chép công thức"; }, 1800);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
